@@ -30,6 +30,7 @@ const DRIVE_FILE_IDS = {
   "2023_10_24.JPG": "https://drive.google.com/file/d/1Knrw4FZ8W5Wp-SII5Pp5mQsgwTf2e04k/view?usp=drive_link",
   "2023_11_21.JPG": "https://drive.google.com/file/d/15WUiuEx0dkWKfjrbhHtyObcneYBuu9do/view?usp=drive_link",
   "2023_11_23.JPG": "https://drive.google.com/file/d/1G1Vy-OWdW0ke5TaI0aOktHQH4ONURgo0/view?usp=drive_link",
+  "2023_11_24.JPG": "",  // Add your Drive share link here (used in events-config)
   "2023_12_14.JPG": "https://drive.google.com/file/d/1gzD-SKDpSPd0OEvvq-S2MHYf2S45K7M0/view?usp=drive_link",
   "2023_12_18.MP4": "https://drive.google.com/file/d/1HL1VZbSoZb6so4zfNr1tyySZKgbXgQ5i/view?usp=drive_link",
   "2024_1_20.MP4": "https://drive.google.com/file/d/1vIrpOkDf9GjomaYddt3TyUeiIBf3qQBl/view?usp=drive_link",

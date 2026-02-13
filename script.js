@@ -84,7 +84,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mediaType === "video") {
       return "https://drive.google.com/file/d/" + id + "/preview";
     }
+    if (filename.toLowerCase().endsWith(".heic")) {
+      return "https://drive.google.com/uc?export=download&id=" + id + "&confirm=t";
+    }
     return "https://drive.google.com/thumbnail?id=" + id + "&sz=w2000";
+  }
+
+  function getDriveThumbnailUrl(mediaSrc) {
+    if (!mediaSrc || !mediaSrc.toLowerCase().startsWith("assets/") || typeof DRIVE_FILE_IDS === "undefined") return null;
+    const filename = mediaSrc.replace(/^[^/]*\//, "");
+    let rawId = DRIVE_FILE_IDS[filename];
+    if (rawId == null || rawId === "") {
+      const lower = filename.toLowerCase();
+      for (const [key, val] of Object.entries(DRIVE_FILE_IDS)) {
+        if (key.toLowerCase() === lower && val) { rawId = val; break; }
+      }
+    }
+    const id = extractDriveFileId(rawId);
+    return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w2000" : null;
   }
 
   function showCover() {
@@ -159,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
           modalMedia.appendChild(img);
           (async () => {
             try {
-              const res = await fetch(src);
+              const res = await fetch(src, { referrerPolicy: "no-referrer" });
               const blob = await res.blob();
               const converted = await heic2any({ blob, toType: "image/jpeg", quality: 0.92 });
               const outBlob = Array.isArray(converted) ? converted[0] : converted;
@@ -167,14 +184,23 @@ document.addEventListener("DOMContentLoaded", () => {
               if (currentHeicObjectUrl) URL.revokeObjectURL(currentHeicObjectUrl);
               currentHeicObjectUrl = url;
               img.src = url;
+              img.classList.add("heic-rotated");
               img.classList.remove("modal-media-loading");
             } catch (err) {
-              img.alt = "Could not load image";
+              const thumbSrc = getDriveThumbnailUrl(evt.mediaSrc);
+              if (thumbSrc) {
+                img.src = thumbSrc;
+                img.referrerPolicy = "no-referrer";
+                img.classList.add("heic-rotated");
+              } else {
+                img.alt = "Could not load image";
+              }
               img.classList.remove("modal-media-loading");
             }
           })();
         } else {
           img.src = src;
+          if (src.includes("drive.google.com")) img.referrerPolicy = "no-referrer";
           modalMedia.appendChild(img);
         }
       } else if (evt.mediaType === "video") {
