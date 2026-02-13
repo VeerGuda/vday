@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Valentine Timeline</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-ribbons" aria-hidden="true">
+      <span class="ribbon ribbon-1"></span>
+      <span class="ribbon ribbon-2"></span>
+      <span class="ribbon ribbon-3"></span>
+      <span class="ribbon ribbon-4"></span>
+      <span class="ribbon ribbon-5"></span>
+      <span class="ribbon ribbon-6"></span>
+      <span class="ribbon ribbon-7"></span>
+    </div>
+    <div class="background-gradient"></div>
+
+    <header class="page-header">
+      <h1>suheer shi</h1>
+      <p>Go ahead and reminisice mf, here's the story of us.</p>
+    </header>
+
+    <main>
+      <!-- Cover / home screen -->
+      <section id="cover" class="cover-screen active">
+        <div class="cover-card">
+          <p class="cover-subtitle">A little timeline of us</p>
+          <h2 class="cover-question">Which years do you remember most?</h2>
+          <div class="year-grid">
+            <button class="year-pill" data-year="2022">2022</button>
+            <button class="year-pill" data-year="2023">2023</button>
+            <button class="year-pill" data-year="2024">2024</button>
+            <button class="year-pill" data-year="2025">2025</button>
+            <button class="year-pill" data-year="2026">2026</button>
+          </div>
+          <p class="cover-hint"></p>
+        </div>
+      </section>
+
+      <!-- Year pages, each with its own calendar -->
+      <section class="year-page" data-year-page="2022">
+        <div class="year-header-row">
+          <button class="back-to-cover">&larr; All years</button>
+          <h2 class="year-title">2022</h2>
+        </div>
+        <p class="year-intro">Click on a day to see what we did that day.</p>
+        <div class="calendar-year" data-calendar-year="2022"></div>
+      </section>
+
+      <section class="year-page" data-year-page="2023">
+        <div class="year-header-row">
+          <button class="back-to-cover">&larr; All years</button>
+          <h2 class="year-title">2023</h2>
+        </div>
+        <p class="year-intro">Click on a day to see what we did that day.</p>
+        <div class="calendar-year" data-calendar-year="2023"></div>
+      </section>
+
+      <section class="year-page" data-year-page="2024">
+        <div class="year-header-row">
+          <button class="back-to-cover">&larr; All years</button>
+          <h2 class="year-title">2024</h2>
+        </div>
+        <p class="year-intro">Click on a day to see what we did that day.</p>
+        <div class="calendar-year" data-calendar-year="2024"></div>
+      </section>
+
+      <section class="year-page" data-year-page="2025">
+        <div class="year-header-row">
+          <button class="back-to-cover">&larr; All years</button>
+          <h2 class="year-title">2025</h2>
+        </div>
+        <p class="year-intro">Click on a day to see what we did that day.</p>
+        <div class="calendar-year" data-calendar-year="2025"></div>
+      </section>
+
+      <section class="year-page" data-year-page="2026">
+        <div class="year-header-row">
+          <button class="back-to-cover">&larr; All years</button>
+          <h2 class="year-title">2026</h2>
+        </div>
+        <p class="year-intro">Click on a day to see what we did that day..</p>
+        <div class="calendar-year" data-calendar-year="2026"></div>
+      </section>
+    </main>
+
+    <!-- Modal for a specific date -->
+    <div id="day-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <button class="modal-close" aria-label="Close">&times;</button>
+        <p class="modal-date"></p>
+        <h2 class="modal-title"></h2>
+        <div class="modal-media"></div>
+        <p class="modal-text"></p>
+        <div class="modal-valentine-cta hidden" id="modal-valentine-cta">
+          <button type="button" class="valentine-cta-button">Open a special question…</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Valentine question screen -->
+    <div id="valentine-modal" class="modal hidden valentine-modal">
+      <div class="valentine-backdrop"></div>
+      <div class="valentine-dialog" id="valentine-dialog">
+        <div class="valentine-question-state" id="valentine-question-state">
+          <h2 class="valentine-question-title">Will you be my Valentine?</h2>
+          <div class="valentine-buttons">
+            <button type="button" class="valentine-yes-btn">Yes</button>
+            <div class="valentine-no-wrapper" id="valentine-no-wrapper">
+              <button type="button" class="valentine-no-btn" id="valentine-no-btn">No</button>
+            </div>
+          </div>
+        </div>
+        <div class="valentine-success-state hidden" id="valentine-success-state">
+          <div class="valentine-ribbons" id="valentine-ribbons" aria-hidden="true">
+            <span class="v-ribbon v-ribbon-1"></span>
+            <span class="v-ribbon v-ribbon-2"></span>
+            <span class="v-ribbon v-ribbon-3"></span>
+            <span class="v-ribbon v-ribbon-4"></span>
+            <span class="v-ribbon v-ribbon-5"></span>
+            <span class="v-ribbon v-ribbon-6"></span>
+            <span class="v-ribbon v-ribbon-7"></span>
+          </div>
+          <p class="valentine-yay">YAY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your editable events (dates, text, media) -->
+    <script src="events-config.js"></script>
+    <!-- Google Drive asset IDs (optional – fill in to load media from Drive) -->
+    <script src="drive-assets-config.js"></script>
+    <!-- HEIC → JPEG conversion (browsers can't display HEIC natively) -->
+    <script src="https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <!-- App logic -->
+    <script src="script.js"></script>
+  </body>
+</html>
+
